@@ -2,52 +2,58 @@
 const careerForm = document.getElementById("careerForm");
 const result = document.getElementById("result");
 
-careerForm.addEventListener("submit", function(event) {
+careerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const education = document.getElementById("education").value;
-    const skills = document.getElementById("skills").value;
-    const interests = document.getElementById("interests").value;
-    const experience = document.getElementById("experience").value;
+    const formData = new FormData();
 
-    let recommendation = "";
+    formData.append(
+        "education",
+        document.getElementById("education").value
+    );
 
-    const userInfo = (education + " " + skills + " " + interests).toLowerCase();
+    formData.append(
+        "skills",
+        document.getElementById("skills").value
+    );
 
-    if (userInfo.includes("computer") ||
-        userInfo.includes("technology") ||
-        userInfo.includes("programming") ||
-        userInfo.includes("networking") ||
-        userInfo.includes("it")) {
+    formData.append(
+        "interests",
+        document.getElementById("interests").value
+    );
 
-        recommendation = "IT Support Specialist, Web Developer, Network Technician";
+    formData.append(
+        "experience",
+        document.getElementById("experience").value
+    );
 
-    } else if (userInfo.includes("business") ||
-               userInfo.includes("marketing") ||
-               userInfo.includes("sales")) {
+    result.innerHTML = "Analyzing your information...";
 
-        recommendation = "Business Assistant, Marketing Officer, Sales Representative";
+    try {
+        const response = await fetch("recommend.php", {
+            method: "POST",
+            body: formData
+        });
 
-    } else if (userInfo.includes("design") ||
-               userInfo.includes("drawing") ||
-               userInfo.includes("creative")) {
+        const data = await response.json();
 
-        recommendation = "Graphic Designer, UI/UX Designer, Creative Assistant";
+        if (!data.success) {
+            result.textContent = data.message;
+            return;
+        }
 
-    } else {
-        recommendation = "Administrative Assistant, Customer Service Officer, Project Assistant";
+        result.innerHTML = `
+            <h2>Your Career Recommendations</h2>
+            <ul>
+                ${data.recommended_careers.map(career =>
+                    `<li>${career}</li>`
+                ).join("")}
+            </ul>
+            <p>${data.message}</p>
+        `;
+
+    } catch (error) {
+        result.textContent =
+            "Unable to connect to the server. Please try again.";
     }
-
-    result.innerHTML = `
-        <h2>Your Career Recommendations</h2>
-        <p><strong>Education:</strong> ${education}</p>
-        <p><strong>Skills:</strong> ${skills}</p>
-        <p><strong>Interests:</strong> ${interests}</p>
-        <p><strong>Experience:</strong> ${experience}</p>
-        <h3>Suggested Careers:</h3>
-        <p>${recommendation}</p>
-        <p>Keep learning and developing your skills!</p>
-    `;
-
-    result.style.display = "block";
 });
