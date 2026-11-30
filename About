@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About CareerNest AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>About CareerNest AI</h1>
+        <p>Discover Your Future Career</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Who We Are</h2>
+            <p>
+                CareerNest AI is a career guidance platform
+                designed to help people discover suitable
+                career opportunities using technology.
+            </p>
+        </section>
+
+        <section class="welcome">
+            <h2>Our Mission</h2>
+            <p>
+                To make career guidance easier and more
+                accessible by connecting people's education,
+                skills and interests with career opportunities.
+            </p>
+        </section>
+
+        <section class="welcome">
+            <h2>Our Vision</h2>
+            <p>
+                To become a helpful digital platform that
+                supports people in making informed career decisions.
+            </p>
+        </section>
+
+        <section class="welcome">
+            <h2>Our Goals</h2>
+            <ul>
+                <li>Provide career recommendations.</li>
+                <li>Help users identify their skills.</li>
+                <li>Connect education with career opportunities.</li>
+                <li>Encourage continuous learning.</li>
+            </ul>
+        </section>
+
+        <a href="index.html">Back to Home</a>
+    </main>
+
+    <footer>
+        <p>© 2026 CareerNest AI</p>
+    </footer>
+
+</body>
+</html>
